@@ -139,6 +139,8 @@ execute if score dummy ccInGame matches 1.. run execute as @r[team=player3,score
 
 execute if score dummy csInGame matches 1.. run execute as @r[team=player3] at @s run team modify player3 suffix ["",{"text":" - ","color":"blue"},{"score":{"name":"@s","objective":"thisGameScore"},"color":"blue"}]
 
+execute if score dummy thInGame matches 1.. run execute as @r[team=player3] at @s run team modify player3 suffix ["",{"text":" - ","color":"blue"},{"score":{"name":"@s","objective":"thisGameScore"},"color":"blue"}]
+
 team add player4
 team modify player4 color light_purple
 execute unless score dummy inGame matches 1 run execute as @r[team=player4] at @s run team modify player4 suffix ["",{"text":" - ","color":"#FF89FB"},{"score":{"name":"@s","objective":"personalScore"},"color":"#FF89FB"}]
@@ -155,6 +157,8 @@ execute if score dummy ccInGame matches 1.. run execute as @r[team=player4,score
 execute if score dummy ccInGame matches 1.. run execute as @r[team=player4,scores={ccExited=1}] at @s run team modify player4 suffix ["",{"text":" - ","color":"blue"},{"text":"Exited","bold":true,"color":"green"}]
 
 execute if score dummy csInGame matches 1.. run execute as @r[team=player4] at @s run team modify player4 suffix ["",{"text":" - ","color":"blue"},{"score":{"name":"@s","objective":"thisGameScore"},"color":"blue"}]
+
+execute if score dummy thInGame matches 1.. run execute as @r[team=player4] at @s run team modify player4 suffix ["",{"text":" - ","color":"blue"},{"score":{"name":"@s","objective":"thisGameScore"},"color":"blue"}]
 
 team add spec
 team modify spec color gray
