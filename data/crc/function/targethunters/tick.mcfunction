@@ -55,6 +55,7 @@ execute if score dummy thInGame matches 1.. run execute as @a[scores={thUseGlowI
 scoreboard players set @a thUseGlowInkSac 0
 
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thUseLightGrayDye=1..}] at @s run effect give @s invisibility 5 1 true
+execute if score dummy thInGame matches 1.. run execute as @a[scores={thUseLightGrayDye=1..}] at @s run effect clear @s glowing
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thUseLightGrayDye=1..}] at @s run tellraw @a ["",{"selector":"@a[tag=thTarget]","color":"gray"},{"text":" used Invisibility! (5s)","color":"gray"}]
 scoreboard players set @a thUseLightGrayDye 0
 
@@ -99,7 +100,7 @@ execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSeq
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 3 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn3]
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 4 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn4]
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 5 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn5]
-#execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run gamemode spectator @s
+execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thInDeathmatch matches 1.. run gamemode spectator @s
 
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thOnDeath=1..}] at @s run execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.8 2
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thOnDeath=1..}] at @s run bossbar set targethunters:timeleft visible false
@@ -243,6 +244,7 @@ execute if score dummy thTurnCD matches 140.. run effect give @a invisibility 7 
 execute if score dummy thTurnCD matches 140.. run effect give @a regeneration 7 4 true
 execute if score dummy thTurnCD matches 140.. run effect give @a saturation 7 4 true
 execute if score dummy thTurnCD matches 140.. run effect give @a resistance 7 4 true
+execute if score dummy thTurnCD matches 140.. run function crc:resetcolor
 execute if score dummy thTurnCD matches 140 run tellraw @a {"text":"The next turn will begin shortly...","color":"light_purple"}
 execute if score dummy thTurnCD matches 140 run execute as @a at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1 0.5
 

@@ -1,3 +1,4 @@
+function crc:resetcolor
 clear @a
 tag @a remove thTarget
 scoreboard players operation dummy thCurrentTurn += 1 constant
@@ -36,4 +37,9 @@ title @a title {"selector":"@a[tag=thTarget]","color":"red"}
 title @a subtitle {"text":"is the new target!","bold":true,"color":"red"}
 
 bossbar set targethunters:timeleft visible true
+
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player1 color red
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player2 color red
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player3 color red
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player4 color red
 

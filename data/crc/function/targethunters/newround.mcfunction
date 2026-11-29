@@ -38,3 +38,5 @@ scoreboard players set @r[team=!spec,gamemode=!spectator,scores={thTurnOrder=..0
 scoreboard players set @r[team=!spec,gamemode=!spectator,scores={thTurnOrder=..0}] thTurnOrder 2
 scoreboard players set @r[team=!spec,gamemode=!spectator,scores={thTurnOrder=..0}] thTurnOrder 3
 scoreboard players set @r[team=!spec,gamemode=!spectator,scores={thTurnOrder=..0}] thTurnOrder 4
+
+function crc:resetcolor
