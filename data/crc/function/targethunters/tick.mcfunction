@@ -245,6 +245,9 @@ execute if score dummy thTurnCD matches 140.. run effect give @a regeneration 7 
 execute if score dummy thTurnCD matches 140.. run effect give @a saturation 7 4 true
 execute if score dummy thTurnCD matches 140.. run effect give @a resistance 7 4 true
 execute if score dummy thTurnCD matches 140.. run function crc:resetcolor
+
+execute if score dummy thTurnCD matches 140 run execute as @a[gamemode=adventure] at @s run fill ~ ~ ~ ~ ~1 ~ minecraft:nether_portal replace air
+execute if score dummy thTurnCD matches 138 run execute as @a[gamemode=adventure] at @s run fill ~-2 ~-5 ~-2 ~2 ~5 ~2 minecraft:air replace nether_portal
 execute if score dummy thTurnCD matches 140 run tellraw @a {"text":"The next turn will begin shortly...","color":"light_purple"}
 execute if score dummy thTurnCD matches 140 run execute as @a at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1 0.5
 
