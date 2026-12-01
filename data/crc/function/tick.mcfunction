@@ -22,4 +22,7 @@ function crc:crypticcaves/tick
 #target hunters
 function crc:targethunters/tick
 
+#death escape
+function crc:deathescape/tick
+
 kill @e[type=minecraft:arrow,nbt={inGround:1b}]

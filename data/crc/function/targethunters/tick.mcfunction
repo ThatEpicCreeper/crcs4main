@@ -100,7 +100,7 @@ execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSeq
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 3 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn3]
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 4 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn4]
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thCurrentRound matches 5 run tp @s @e[type=marker,limit=1,sort=random,tag=thMapSpawn5]
-execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thInDeathmatch matches 1.. run effect give @s invisibility 7 0 true
+execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute unless score dummy thInDeathmatch matches 1.. run effect give @s invisibility 7 0 true
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thDeathSequence=1..}] at @s run execute if score dummy thInDeathmatch matches 1.. run gamemode spectator @s
 
 execute if score dummy thInGame matches 1.. run execute as @a[scores={thOnDeath=1..}] at @s run execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.8 2
@@ -256,6 +256,8 @@ execute if score dummy thTurnCD matches 41 run tellraw @a {"text":"The next targ
 execute if score dummy thTurnCD matches 41 run execute as @a at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1 0.5
 
 execute if score dummy thTurnCD matches 1 run function crc:targethunters/newturn
+
+execute if score dummy thInGame matches 1.. run effect give @a saturation 1 1 true
 
 # in deathmatch
 execute if score dummy thInGame matches 1.. run execute if score dummy thInDeathmatch matches 1.. run execute if score dummy thPlayersLeft matches ..1 run execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.7 1

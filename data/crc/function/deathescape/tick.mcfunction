@@ -3,6 +3,7 @@ scoreboard objectives add deCurrentRound dummy
 scoreboard objectives add deInGame dummy
 scoreboard objectives add deInRound dummy
 scoreboard objectives add deStartTimer dummy
+scoreboard objectives add deRoundStartTimer dummy
 scoreboard objectives add deIntermission dummy
 scoreboard objectives add deRoundCD dummy
 scoreboard objectives add deRunnersLeft dummy
@@ -10,6 +11,10 @@ scoreboard objectives add deOnDeath deathCount
 scoreboard objectives add deOnKill totalKillCount
 scoreboard objectives add deDeathSequence dummy
 scoreboard objectives add deEndSequence dummy
+scoreboard objectives add deGate1Timer dummy
+scoreboard objectives add deGate2Timer dummy
+scoreboard objectives add deGate3Timer dummy
+scoreboard objectives add deExitTimer dummy
 scoreboard objectives add deTotalKills totalKillCount
 
 
@@ -24,8 +29,35 @@ team modify deDisplayRound color yellow
 execute if score dummy deInGame matches 1.. run team join deDisplayRound Map:
 execute if score dummy deInGame matches 1.. run team modify deDisplayRound suffix {"text":" You're Under Arrest","color":"yellow"}
 
+# hunter resistance
+execute if score dummy deInRound matches 1.. run effect give @a[tag=deHunter] minecraft:resistance 10 4 true
+
+execute if score dummy deInGame matches 1.. run effect give @a saturation 1 1 true
+
+# on kill
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run scoreboard players add @s thisGameScore 5
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run tellraw @s ["",{"text":"+5 Score ","color":"green"},{"text":"(Kill)","color":"aqua"}]
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run effect give @s blindness 4 4 true
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run effect give @s weakness 3 0 true
+execute as @a[scores={deOnKill=1..}] at @s run scoreboard players set @s deOnKill 0
+
+# on death
+execute as @a at @s run execute if score @s deDeathSequence matches 1.. run scoreboard players remove @s deDeathSequence 1
+
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deDeathSequence=1..}] at @s run tp @s @r[tag=deHunter]
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deDeathSequence=1..}] at @s run gamemode spectator @s
+
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.8 2
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players set @s deDeathSequence 9
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players operation dummy deRunnersLeft -= 1 constant
+execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players set @s deOnDeath 0
+
+# run gate logic
+function crc:deathescape/gates
+
 #start timer
 execute unless score dummy deStartTimer matches ..-101 run scoreboard players remove dummy deStartTimer 1
+execute unless score dummy deRoundStartTimer matches ..-101 run scoreboard players remove dummy deRoundStartTimer 1
 
 execute if score dummy deStartTimer matches 900 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
 execute if score dummy deStartTimer matches 900 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
@@ -38,4 +70,31 @@ execute if score dummy deStartTimer matches 330 run tellraw @a {"text":"The game
 execute if score dummy deStartTimer matches 250 run function crc:deathescape/newround
 execute if score dummy deStartTimer matches 250 run scoreboard players set dummy deInGame 1
 
+
+# round start timer
+execute if score dummy deRoundStartTimer matches 640 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"20 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 640 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1
+execute if score dummy deRoundStartTimer matches 440 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"10 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 440 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1
+execute if score dummy deRoundStartTimer matches 340 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"5 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 320 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"4 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 300 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"3 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 300 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.2
+execute if score dummy deRoundStartTimer matches 280 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"2 seconds.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 280 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.2
+execute if score dummy deRoundStartTimer matches 260 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"1 second.","color":"aqua"}]
+execute if score dummy deRoundStartTimer matches 260 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.2
+execute if score dummy deRoundStartTimer matches 240 run tellraw @a {"text":"Runners have been released!","color":"blue"}
+execute if score dummy deRoundStartTimer matches 240 run execute as @a at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1
+
+execute if score dummy deRoundStartTimer matches 240 run execute as @e[type=minecraft:marker,tag=deRunnerGateNS] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air
+execute if score dummy deRoundStartTimer matches 240 run execute as @e[type=minecraft:marker,tag=deRunnerGateEW] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:air
+
+execute if score dummy deRoundStartTimer matches 200 run tellraw @a ["",{"text":"The hunter will be released in ","color":"red"},{"text":"10 seconds.","color":"yellow"}]
+execute if score dummy deRoundStartTimer matches 200 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 0.5
+execute if score dummy deRoundStartTimer matches 1 run tellraw @a {"text":"The hunter has been released!","color":"dark_red"}
+execute if score dummy deRoundStartTimer matches 1 run execute as @a at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.5 1.2
+
+execute if score dummy deRoundStartTimer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateNS] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air
+execute if score dummy deRoundStartTimer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateEW] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:air
 

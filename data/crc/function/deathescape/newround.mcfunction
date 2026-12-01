@@ -41,3 +41,7 @@ tp @a[tag=deHunter] @e[type=marker,limit=1,sort=nearest,tag=deHunterSpawn]
 
 function crc:deathescape/resetgates
 function crc:deathescape/giveitems
+
+scoreboard players set dummy deRoundStartTimer 641
+
+tellraw @a ["",{"text":"====================","italic":true,"color":"gray"},{"text":"\n"},{"text":"Runners:","color":"blue"},{"text":" ","color":"aqua"},{"selector":"@a[tag=deRunner,team=!spec]","color":"aqua"},{"text":"\n"},{"text":"VS","bold":true,"color":"gold"},{"text":"\n"},{"text":"Hunter: ","color":"red"},{"selector":"@a[tag=deHunter,team=!spec]","color":"light_purple"},{"text":"\n"},{"text":"====================","bold":true,"color":"gray"}]

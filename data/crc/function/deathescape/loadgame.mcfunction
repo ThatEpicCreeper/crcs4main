@@ -8,6 +8,7 @@ gamerule keep_inventory true
 gamerule pvp true
 
 gamerule mob_drops false
+gamerule natural_health_regeneration false
 
 effect give @a resistance 10000 4 true
 effect give @a regeneration 10000 4 true
