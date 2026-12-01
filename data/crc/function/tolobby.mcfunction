@@ -31,6 +31,8 @@ tag @a remove hrDNF
 clear @a
 effect clear @a
 
+function crc:resetcolor
+
 scoreboard players reset H mainInfo
 scoreboard players reset B mainInfo
 scoreboard players reset Map: mainInfo

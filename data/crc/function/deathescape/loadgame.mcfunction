@@ -5,6 +5,7 @@ tp @a @e[type=marker,limit=1,sort=random,tag=thLobby]
 
 gamerule fall_damage false
 gamerule keep_inventory true
+gamerule pvp true
 
 gamerule mob_drops false
 
@@ -35,6 +36,9 @@ scoreboard players set dummy inGame 1
 scoreboard players set dummy inLobby 0
 scoreboard players set dummy inVoting 0
 
+scoreboard players set dummy deCurrentRound 0
+
+scoreboard players set @a deTotalKills 0
 
 scoreboard players set @a thisGameScore 0
 

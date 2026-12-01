@@ -1,0 +1,18 @@
+
+
+# spawnpoint of lobby
+
+- defined with *marker* of tag 'deLobby'
+
+# spawnpoint of maps
+
+- defined with *marker* of tag 'deHunterSpawn' and 'deRunnerSpawn'
+
+# gates
+
+- defined with *marker* of tag 'deGateOpenNSN'/'deGateOpenEWN' 'deGateCloseNSN'/'deGateCloseEWN' 'deGateSwitchN' {where N = 1, 2, 3}
+- exit zone is defined with *marker* of tag 'deEscapeZone' 'deEscapeSwitch'
+- spawn gates are defined with *marker* of tag 'deRunnerGateNS'/'deRunnerGateEW' and 'deHunterGateNS'/'deHunterGateEW'
+
+
+
