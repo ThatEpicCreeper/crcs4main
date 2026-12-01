@@ -38,8 +38,8 @@ title @a subtitle {"text":"is the new target!","bold":true,"color":"red"}
 
 bossbar set targethunters:timeleft visible true
 
-execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player1 color red
-execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player2 color red
-execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player3 color red
-execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player4 color red
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player1 color gold
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player2 color gold
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player3 color gold
+execute as @e[tag=thTarget,limit=1,sort=random,team=player1] at @s run team modify player4 color gold
 
