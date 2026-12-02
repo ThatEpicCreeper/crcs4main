@@ -6,7 +6,7 @@ function crc:hybridracers/resetstart
 
 ##CUSTOMISABLE
 
-scoreboard players set dummy maxCheckpoints 9
+scoreboard players set dummy maxCheckpoints 5
 scoreboard players set dummy maxLaps 4
 
 ##

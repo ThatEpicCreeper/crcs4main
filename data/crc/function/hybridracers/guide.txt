@@ -34,4 +34,7 @@
 
 
 
+# mark the pearl blocking armor stands with hrPearlBlock
+
+
 
