@@ -74,7 +74,7 @@ team modify hrDisplay suffix {"text":"ybrid Racers","color":"gold"}
 team add hrDisplayMap
 team modify hrDisplayMap color yellow
 execute if score dummy hrInGame matches 1.. run team join hrDisplayMap Map:
-execute if score dummy hrInGame matches 1.. run team modify hrDisplayMap suffix {"text":" Abyssal Descent","color":"yellow"}
+execute if score dummy hrInGame matches 1.. run team modify hrDisplayMap suffix {"text":" Biome Tour","color":"yellow"}
 
 #display current score text
 team join eventScoresDisp Cu

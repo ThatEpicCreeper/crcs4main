@@ -17,18 +17,20 @@
 - chiseled quartz = levitation
 
 #special modes
-- trident giver is defined with armor stand 'giveTrident'
-- trident remover is defined with armor stand 'removeTrident'
+- trident giver is defined with *marker* 'giveTrident'
+- trident remover is defined with *marker* 'removeTrident'
 
-- elytra giver is defined with armor stand 'giveElytra'
+- elytra giver is defined with *marker* 'giveElytra'
 - elytra is automatically removed if a player is too close to the ground.
 
 - boats are given when a player does not have a boat in their inventory, and is far away from an existing boat.
 - the region of a boat must be manually defined, as it is different in every map.
 
+- dolphins grace is given by *marker* of tag 'giveDolphinGrace'
+
 
 #racing line
-
+- marked with *marker* of tag 'racePos' with hrRacePos score
 
 
 

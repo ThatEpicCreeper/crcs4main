@@ -33,7 +33,7 @@ scoreboard players set H mainInfo 13
 scoreboard players set Map: mainInfo 12
 team join hrDisplayMap Map:
 team modify eventScoresDisp suffix {"text":"rrent Placements:","color":"gold"}
-team modify hrDisplayMap suffix {"text":" Abyssal Descent","color":"yellow"}
+team modify hrDisplayMap suffix {"text":" Biome Tour","color":"yellow"}
 scoreboard players set Cu mainInfo 9
 
 scoreboard players set dummy hrStartTimer 1001
