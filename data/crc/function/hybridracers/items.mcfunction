@@ -123,15 +123,15 @@ execute as @a at @s run execute unless score @s inSlowDart matches 1.. run attri
 scoreboard players set @a useSlowDart 0
 
 #banana 
-execute as @a at @s run execute if score @s useBanana matches 1.. run summon item ~ ~ ~ {Item:{id:"minecraft:yellow_dye",Count:1b},PickupDelay:16}
-execute as @a at @s run execute if items entity @s container.* minecraft:yellow_dye run scoreboard players set @s inBanana 31
-execute as @a at @s run execute if score @s inBanana matches 31 run tellraw @s {"text":"You slipped on a banana! (1.5s)","color":"red"}
-execute as @a at @s run execute if score @s inBanana matches 31 run playsound minecraft:entity.slime.hurt master @s ~ ~ ~ 1 1
-execute as @a at @s run execute if score @s inBanana matches 1.. run attribute @s minecraft:movement_speed modifier add hrbananadebuff -0.8 add_multiplied_base
-execute as @a at @s run execute unless score @s inBanana matches 1.. run attribute @s minecraft:movement_speed modifier remove hrbananadebuff
-execute as @a at @s run execute if score @s inBanana matches 1.. run attribute @s minecraft:jump_strength modifier add hrbananadebuffjump -1 add_multiplied_base
-execute as @a at @s run execute unless score @s inBanana matches 1.. run attribute @s minecraft:jump_strength modifier remove hrbananadebuffjump
-execute as @a at @s run execute if items entity @s container.* minecraft:yellow_dye run clear @s yellow_dye
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if score @s useBanana matches 1.. run summon item ~ ~ ~ {Item:{id:"minecraft:yellow_dye",Count:1b},PickupDelay:16}
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if items entity @s container.* minecraft:yellow_dye run scoreboard players set @s inBanana 31
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if score @s inBanana matches 31 run tellraw @s {"text":"You slipped on a banana! (1.5s)","color":"red"}
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if score @s inBanana matches 31 run playsound minecraft:entity.slime.hurt master @s ~ ~ ~ 1 1
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if score @s inBanana matches 1.. run attribute @s minecraft:movement_speed modifier add hrbananadebuff -0.8 add_multiplied_base
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute unless score @s inBanana matches 1.. run attribute @s minecraft:movement_speed modifier remove hrbananadebuff
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if score @s inBanana matches 1.. run attribute @s minecraft:jump_strength modifier add hrbananadebuffjump -1 add_multiplied_base
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute unless score @s inBanana matches 1.. run attribute @s minecraft:jump_strength modifier remove hrbananadebuffjump
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute if items entity @s container.* minecraft:yellow_dye run clear @s yellow_dye
 scoreboard players set @a useBanana 0
 
 #ground slam
