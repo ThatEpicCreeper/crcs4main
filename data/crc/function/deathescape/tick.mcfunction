@@ -15,6 +15,7 @@ scoreboard objectives add deGate1Timer dummy
 scoreboard objectives add deGate2Timer dummy
 scoreboard objectives add deGate3Timer dummy
 scoreboard objectives add deExitTimer dummy
+scoreboard objectives add deCurrentGateSec dummy
 scoreboard objectives add deTotalKills totalKillCount
 
 
@@ -47,13 +48,13 @@ execute as @a at @s run execute if score @s deDeathSequence matches 1.. run scor
 execute if score dummy deInGame matches 1.. run execute as @a[scores={deDeathSequence=1..}] at @s run tp @s @r[tag=deHunter]
 execute if score dummy deInGame matches 1.. run execute as @a[scores={deDeathSequence=1..}] at @s run gamemode spectator @s
 
-execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.8 2
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.6 2
 execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players set @s deDeathSequence 9
 execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players operation dummy deRunnersLeft -= 1 constant
 execute as @a[scores={deOnDeath=1..}] at @s run scoreboard players set @s deOnDeath 0
 
 # run gate logic
-function crc:deathescape/gates
+execute if score dummy deInGame matches 1.. run function crc:deathescape/gates
 
 #start timer
 execute unless score dummy deStartTimer matches ..-101 run scoreboard players remove dummy deStartTimer 1
