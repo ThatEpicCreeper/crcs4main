@@ -3,6 +3,10 @@ gamemode adventure @a[team=!spec]
 scoreboard players operation dummy deCurrentRound += 1 constant
 scoreboard players set dummy deInRound 1
 scoreboard players set dummy deRunnersLeft 3
+scoreboard players set dummy deGate1Timer -100
+scoreboard players set dummy deGate2Timer -100
+scoreboard players set dummy deGate3Timer -100
+scoreboard players set dummy deExitTimer -100
 tag @a remove deRunner
 tag @a remove deHunter
 
