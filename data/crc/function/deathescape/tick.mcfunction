@@ -11,6 +11,7 @@ scoreboard objectives add deOnDeath deathCount
 scoreboard objectives add deOnKill totalKillCount
 scoreboard objectives add deDeathSequence dummy
 scoreboard objectives add deEndSequence dummy
+scoreboard objectives add deFlightTime dummy
 scoreboard objectives add deGate1Timer dummy
 scoreboard objectives add deGate2Timer dummy
 scoreboard objectives add deGate3Timer dummy
@@ -46,11 +47,23 @@ execute if score dummy deInRound matches 1.. run execute as @a[tag=deRunner] at 
 execute if score dummy deInGame matches 1.. run effect give @a saturation 1 1 true
 execute if score dummy deInGame matches 1.. run effect give @a night_vision 25 1 true
 
+# no team attack arrow
+execute if score dummy deInGame matches 1.. run scoreboard players add @e[type=arrow] deFlightTime 1
+#execute if score dummy deInGame matches 1.. run execute as @e[type=arrow,scores={deFlightTime=2..}] at @s run execute if entity @a[tag=deRunner,distance=..0.3] run kill @s
+execute if score dummy deInGame matches 1.. run execute as @a[tag=deRunner,gamemode=!spectator] at @s run execute positioned ~ ~ ~ run kill @e[type=arrow,scores={deFlightTime=2..},distance=..0.9]
+execute if score dummy deInGame matches 1.. run execute as @a[tag=deRunner,gamemode=!spectator] at @s run execute positioned ~ ~0.4 ~ run kill @e[type=arrow,scores={deFlightTime=2..},distance=..0.9]
+execute if score dummy deInGame matches 1.. run execute as @a[tag=deRunner,gamemode=!spectator] at @s run execute positioned ~ ~0.8 ~ run kill @e[type=arrow,scores={deFlightTime=2..},distance=..0.9]
+execute if score dummy deInGame matches 1.. run execute as @a[tag=deRunner,gamemode=!spectator] at @s run execute positioned ~ ~1.2 ~ run kill @e[type=arrow,scores={deFlightTime=2..},distance=..0.9]
+execute if score dummy deInGame matches 1.. run execute as @a[tag=deRunner,gamemode=!spectator] at @s run execute positioned ~ ~1.4 ~ run kill @e[type=arrow,scores={deFlightTime=2..},distance=..0.9]
+
+
 # on kill
-execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run scoreboard players add @s thisGameScore 5
-execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run tellraw @s ["",{"text":"+5 Score ","color":"green"},{"text":"(Kill)","color":"aqua"}]
-execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run effect give @s blindness 4 4 true
-execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..}] at @s run effect give @s weakness 3 0 true
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deRunner] at @s run scoreboard players remove @s thisGameScore 10
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deRunner] at @s run tellraw @s ["",{"text":"-10 Score ","color":"green"},{"text":"(Team Kill?)","color":"aqua"}]
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deHunter] at @s run scoreboard players add @s thisGameScore 5
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deHunter] at @s run tellraw @s ["",{"text":"+5 Score ","color":"green"},{"text":"(Kill)","color":"aqua"}]
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deHunter] at @s run effect give @s blindness 4 4 true
+execute if score dummy deInGame matches 1.. run execute as @a[scores={deOnKill=1..},tag=deHunter] at @s run effect give @s weakness 3 0 true
 execute as @a[scores={deOnKill=1..}] at @s run scoreboard players set @s deOnKill 0
 
 # on death
@@ -81,7 +94,7 @@ execute if score dummy deStartTimer matches 900 run tellraw @a {"text":"========
 
 execute if score dummy deStartTimer matches 800 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
 execute if score dummy deStartTimer matches 800 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
-execute if score dummy deStartTimer matches 800 run tellraw @a {"text":"Runners get a punch bow (with limited arrows) and a 5-use knockback sword to keep the hunter away.\n\nThe hunter cannot take damage, but they can take knockback.","color":"green"}
+execute if score dummy deStartTimer matches 800 run tellraw @a {"text":"Runners get a punch bow (with limited arrows) to keep the hunter away.\n\nThe hunter cannot take damage, but they can take knockback.","color":"green"}
 execute if score dummy deStartTimer matches 800 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
 
 execute if score dummy deStartTimer matches 700 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
@@ -101,7 +114,7 @@ execute if score dummy deStartTimer matches 500 run tellraw @a {"text":"========
 
 execute if score dummy deStartTimer matches 400 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
 execute if score dummy deStartTimer matches 400 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
-execute if score dummy deStartTimer matches 400 run tellraw @a ["",{"text":"Scoring for this game (unmultiplied):","bold":true,"color":"green"},{"text":"\n"},{"text":"(Runner) A Gate opens and you are still alive -> 3","color":"aqua"},{"text":"\n"},{"text":"(Runner) Extracting at the Escape Zone -> 7","color":"gold"},{"text":"\n\n"},{"text":"(Hunter) Getting a kill -> 5","color":"red"},{"text":"\n"},{"text":"(Hunter) Killing all players before extraction bonus -> 5","color":"light_purple"}]
+execute if score dummy deStartTimer matches 400 run tellraw @a ["",{"text":"Scoring for this game (unmultiplied):","bold":true,"color":"green"},{"text":"\n\n"},{"text":"(Runner) A Gate opens and you are still alive -> 3","color":"aqua"},{"text":"\n"},{"text":"(Runner) Extracting at the Escape Zone -> 5","color":"gold"},{"text":"\n"},{"text":"(Runner) Killing another runner -> -10 :(","color":"aqua"},{"text":"\n\n"},{"text":"(Hunter) Getting a kill -> 5","color":"red"},{"text":"\n"},{"text":"(Hunter) Killing all players before extraction bonus -> 3","color":"light_purple"}]
 execute if score dummy deStartTimer matches 400 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
 
 execute if score dummy deStartTimer matches 330 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
@@ -109,7 +122,6 @@ execute if score dummy deStartTimer matches 330 run tellraw @a {"text":"The game
 
 execute if score dummy deStartTimer matches 250 run function crc:deathescape/newround
 execute if score dummy deStartTimer matches 250 run scoreboard players set dummy deInGame 1
-
 
 # round start timer
 execute if score dummy deRoundStartTimer matches 640 run tellraw @a ["",{"text":"The round will begin in ","color":"green"},{"text":"20 seconds.","color":"aqua"}]

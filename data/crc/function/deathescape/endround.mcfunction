@@ -3,13 +3,13 @@ execute if score dummy deExitTimer matches 0.. run tellraw @a {"text":"The Escap
 execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute if entity @a[team=!spec,distance=..2.8,tag=deRunner] run tellraw @a ["",{"text":"Extracted Players: ","bold":true,"color":"gold"},{"selector":"@a[team=!spec,distance=..2.8,tag=deRunner]","color":"yellow"}]
 execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute unless entity @a[team=!spec,distance=..2.8,tag=deRunner] run tellraw @a ["",{"text":"Extracted Players: ","bold":true,"color":"gold"},{"text":"None","bold":true,"color":"gray"}]
 
-execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute as @a[team=!spec,distance=..2.8,tag=deRunner] at @s run scoreboard players add @s thisGameScore 7
-execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute as @a[team=!spec,distance=..2.8,tag=deRunner] at @s run tellraw @s ["",{"text":"+7 Score ","color":"green"},{"text":"(Extracted)","color":"aqua"}]
+execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute as @a[team=!spec,distance=..2.8,tag=deRunner] at @s run scoreboard players add @s thisGameScore 5
+execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute as @a[team=!spec,distance=..2.8,tag=deRunner] at @s run tellraw @s ["",{"text":"+5 Score ","color":"green"},{"text":"(Extracted)","color":"aqua"}]
 execute if score dummy deExitTimer matches 0.. run execute as @e[type=marker,tag=deEscapeZone] at @s run execute as @a[team=!spec,distance=..2.8,tag=deRunner] at @s run scoreboard players add @s deZonesSurvived 1
 
 execute if score dummy deRunnersLeft matches 0 run tellraw @a {"text":"All runners were eliminated! o_o","bold":true,"color":"red"}
-execute if score dummy deRunnersLeft matches 0 run execute as @a[tag=deHunter] at @s run scoreboard players add @s thisGameScore 5
-execute if score dummy deRunnersLeft matches 0 run execute as @a[tag=deHunter] at @s run tellraw @s ["",{"text":"+5 Score ","color":"green"},{"text":"(Full Wipe Bonus)","color":"aqua"}]
+execute if score dummy deRunnersLeft matches 0 run execute as @a[tag=deHunter] at @s run scoreboard players add @s thisGameScore 3
+execute if score dummy deRunnersLeft matches 0 run execute as @a[tag=deHunter] at @s run tellraw @s ["",{"text":"+3 Score ","color":"green"},{"text":"(Full Wipe Bonus)","color":"aqua"}]
 
 execute as @a at @s run playsound minecraft:item.totem.use master @s ~ ~ ~ 0.8 1.2
 

@@ -10,6 +10,7 @@ gamerule keep_inventory true
 gamerule natural_health_regeneration false
 gamerule block_drops false
 gamerule mob_drops false
+gamerule spawn_mobs true
 gamerule pvp false
 effect give @a resistance 50 4 true
 effect give @a instant_health 1 5 true
