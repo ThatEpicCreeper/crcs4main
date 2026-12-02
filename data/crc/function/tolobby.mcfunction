@@ -45,6 +45,7 @@ scoreboard players reset Ch mainInfo
 scoreboard players reset Pl mainInfo
 scoreboard players reset C mainInfo
 scoreboard players reset Ta mainInfo
+scoreboard players reset De mainInfo
 
 gamerule fall_damage false
 gamerule keep_inventory true
@@ -56,10 +57,14 @@ gamerule pvp true
 worldborder set 999999
 scoreboard objectives setdisplay below_name
 
+execute as @a at @s run attribute @s minecraft:knockback_resistance modifier remove de_runner
+execute as @a at @s run attribute @s minecraft:armor modifier remove de_runner
+execute as @a at @s run attribute @s minecraft:armor_toughness modifier remove de_runner
+
 #st reset
 execute as @a at @s run function hybridracersost:stop
 execute as @a at @s run function buildoffshowdowniiost:stop
 execute as @a at @s run function bs_dm_ost:stop
 execute as @a at @s run function chaotic_spleef_ost:stop
 execute as @a at @s run function cryptcavesost:stop
-
+execute as @a at @s run function de2_ost:stop

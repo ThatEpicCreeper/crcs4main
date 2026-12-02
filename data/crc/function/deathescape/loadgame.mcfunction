@@ -1,6 +1,6 @@
 effect clear @a
 clear @a[team=!spec]
-tp @a @e[type=marker,limit=1,sort=random,tag=thLobby]
+tp @a @e[type=marker,limit=1,sort=random,tag=deLobby]
 
 
 gamerule fall_damage false
@@ -26,9 +26,11 @@ gamemode adventure @a[team=!spec]
 gamemode spectator @a[team=spec]
 
 scoreboard players set De mainInfo 13
+scoreboard players set Map: mainInfo 12
 #scoreboard players set Round: mainInfo 12
 team join deDisplayRound Map:
 team modify eventScoresDisp suffix {"text":"rrent Scores:","color":"gold"}
+team modify deDisplayRound suffix {"text":" 체포하겠어 (You're Under Arrest)","color":"yellow"}
 
 scoreboard players set Cu mainInfo 9
 

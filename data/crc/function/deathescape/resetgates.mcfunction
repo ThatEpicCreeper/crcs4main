@@ -1,9 +1,9 @@
 
 # switches
-execute as @e[type=minecraft:marker,tag=deGateSwitch1] at @s run setblock ~ ~ ~ minecraft:stone_button
-execute as @e[type=minecraft:marker,tag=deGateSwitch2] at @s run setblock ~ ~ ~ minecraft:stone_button
-execute as @e[type=minecraft:marker,tag=deGateSwitch3] at @s run setblock ~ ~ ~ minecraft:stone_button
-execute as @e[type=minecraft:marker,tag=deEscapeSwitch] at @s run setblock ~ ~ ~ minecraft:stone_button
+execute as @e[type=minecraft:marker,tag=deGateSwitch1] at @s run setblock ~ ~ ~ minecraft:stone_button[face=floor]
+execute as @e[type=minecraft:marker,tag=deGateSwitch2] at @s run setblock ~ ~ ~ minecraft:stone_button[face=floor]
+execute as @e[type=minecraft:marker,tag=deGateSwitch3] at @s run setblock ~ ~ ~ minecraft:stone_button[face=floor]
+execute as @e[type=minecraft:marker,tag=deEscapeSwitch] at @s run setblock ~ ~ ~ minecraft:stone_button[face=floor]
 
 # gates
 execute as @e[type=minecraft:marker,tag=deGateOpenNS1] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:lime_stained_glass
