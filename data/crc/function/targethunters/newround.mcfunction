@@ -10,6 +10,7 @@ gamemode adventure @a[team=!spec]
 
 clear @a
 effect clear @a
+tag @a remove thTarget
 
 # tp to map
 execute if score dummy thCurrentRound matches 1 run tp @a @e[type=marker,limit=1,sort=random,tag=thMapSpawn1]

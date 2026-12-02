@@ -13,6 +13,7 @@ tag @a remove deHunter
 clear @a
 effect clear @a
 
+effect give @a instant_health 1 5 true
 effect give @a[team=!spec] minecraft:saturation 20 2 true
 effect give @a[team=!spec] minecraft:regeneration 20 4 true
 effect give @a[team=!spec] minecraft:resistance 20 4 true

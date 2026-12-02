@@ -27,6 +27,7 @@ scoreboard players set dummy pgInGame 0
 gamemode adventure @a[team=!spec]
 tag @a remove hrFinished
 tag @a remove hrDNF
+tag @a remove thTarget
 
 clear @a
 effect clear @a

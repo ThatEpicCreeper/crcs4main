@@ -48,6 +48,11 @@ execute if score dummy deGate1Timer matches 100 run execute as @e[type=minecraft
 execute if score dummy deGate1Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseNS1] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:yellow_stained_glass
 execute if score dummy deGate1Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseEW1] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:yellow_stained_glass
 execute if score dummy deGate1Timer matches 100 run execute as @a at @s run playsound minecraft:block.piston.contract master @s ~ ~ ~ 0.8 1
+
+execute if score dummy deGate1Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s deZonesSurvived 1
+execute if score dummy deGate1Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s thisGameScore 3
+execute if score dummy deGate1Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run tellraw @s ["",{"text":"+3 Score ","color":"green"},{"text":"(Gate Open)","color":"aqua"}]
+
 execute if score dummy deGate1Timer matches 81 run tellraw @a ["",{"text":"The Hunter Gate ","bold":true,"color":"red"},{"text":"will open in ","color":"red"},{"text":"4 seconds.","color":"light_purple"}]
 execute if score dummy deGate1Timer matches 81 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.8 1
 execute if score dummy deGate1Timer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateNS1] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air
@@ -61,6 +66,11 @@ execute if score dummy deGate2Timer matches 100 run execute as @e[type=minecraft
 execute if score dummy deGate2Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseNS2] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:yellow_stained_glass
 execute if score dummy deGate2Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseEW2] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:yellow_stained_glass
 execute if score dummy deGate2Timer matches 100 run execute as @a at @s run playsound minecraft:block.piston.contract master @s ~ ~ ~ 0.8 1
+
+execute if score dummy deGate2Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s deZonesSurvived 1
+execute if score dummy deGate2Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s thisGameScore 3
+execute if score dummy deGate2Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run tellraw @s ["",{"text":"+3 Score ","color":"green"},{"text":"(Gate Open)","color":"aqua"}]
+
 execute if score dummy deGate2Timer matches 81 run tellraw @a ["",{"text":"The Hunter Gate ","bold":true,"color":"red"},{"text":"will open in ","color":"red"},{"text":"4 seconds.","color":"light_purple"}]
 execute if score dummy deGate2Timer matches 81 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.8 1
 execute if score dummy deGate2Timer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateNS2] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air
@@ -74,6 +84,11 @@ execute if score dummy deGate3Timer matches 100 run execute as @e[type=minecraft
 execute if score dummy deGate3Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseNS3] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:yellow_stained_glass
 execute if score dummy deGate3Timer matches 100 run execute as @e[type=minecraft:marker,tag=deGateCloseEW3] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:yellow_stained_glass
 execute if score dummy deGate3Timer matches 100 run execute as @a at @s run playsound minecraft:block.piston.contract master @s ~ ~ ~ 0.8 1
+
+execute if score dummy deGate3Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s deZonesSurvived 1
+execute if score dummy deGate3Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run scoreboard players add @s thisGameScore 3
+execute if score dummy deGate3Timer matches 100 run execute as @a[tag=deRunner,gamemode=!spectator] at @s run tellraw @s ["",{"text":"+3 Score ","color":"green"},{"text":"(Gate Open)","color":"aqua"}]
+
 execute if score dummy deGate3Timer matches 81 run tellraw @a ["",{"text":"The Hunter Gate ","bold":true,"color":"red"},{"text":"will open in ","color":"red"},{"text":"4 seconds.","color":"light_purple"}]
 execute if score dummy deGate3Timer matches 81 run execute as @a at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.8 1
 execute if score dummy deGate3Timer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateNS3] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air

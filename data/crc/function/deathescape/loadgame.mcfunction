@@ -40,6 +40,8 @@ scoreboard players set dummy inVoting 0
 scoreboard players set dummy deCurrentRound 0
 
 scoreboard players set @a deTotalKills 0
+scoreboard players set @a deZonesSurvived 0
+scoreboard players set @a deArrowsFired 0
 
 scoreboard players set @a thisGameScore 0
 

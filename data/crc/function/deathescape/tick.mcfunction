@@ -17,6 +17,8 @@ scoreboard objectives add deGate3Timer dummy
 scoreboard objectives add deExitTimer dummy
 scoreboard objectives add deCurrentGateSec dummy
 scoreboard objectives add deTotalKills totalKillCount
+scoreboard objectives add deZonesSurvived dummy
+scoreboard objectives add deArrowsFired minecraft.used:minecraft.bow
 
 
 #display game
@@ -28,7 +30,7 @@ team modify deDisplay suffix {"text":"ath Escape","color":"gold"}
 team add deDisplayRound
 team modify deDisplayRound color yellow
 execute if score dummy deInGame matches 1.. run team join deDisplayRound Map:
-execute if score dummy deInGame matches 1.. run team modify deDisplayRound suffix {"text":" You're Under Arrest","color":"yellow"}
+execute if score dummy deInGame matches 1.. run team modify deDisplayRound suffix {"text":" 체포하겠어 (You're Under Arrest)","color":"yellow"}
 
 # hunter resistance
 execute if score dummy deInRound matches 1.. run effect give @a[tag=deHunter] minecraft:resistance 10 4 true
@@ -98,4 +100,51 @@ execute if score dummy deRoundStartTimer matches 1 run execute as @a at @s run p
 
 execute if score dummy deRoundStartTimer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateNS] at @s run fill ~ ~ ~1 ~ ~2 ~-1 minecraft:air
 execute if score dummy deRoundStartTimer matches 1 run execute as @e[type=minecraft:marker,tag=deHunterGateEW] at @s run fill ~1 ~ ~ ~-1 ~2 ~ minecraft:air
+
+# round cd control
+execute unless score dummy deRoundCD matches ..-101 run scoreboard players remove dummy deRoundCD 1
+execute if score dummy deRoundCD matches 1 run function crc:deathescape/newround
+
+
+# end sequence
+execute unless score dummy deEndSequence matches ..-101 run scoreboard players remove dummy deEndSequence 1
+
+execute if score dummy deEndSequence matches 600 run execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.6 1
+execute if score dummy deEndSequence matches 590..600 run scoreboard players set dummy deInGame 0
+
+execute if score dummy deEndSequence matches 10.. run team modify player1 suffix ""
+execute if score dummy deEndSequence matches 10.. run team modify player2 suffix ""
+execute if score dummy deEndSequence matches 10.. run team modify player3 suffix ""
+execute if score dummy deEndSequence matches 10.. run team modify player4 suffix ""
+
+execute if score dummy deEndSequence matches 500 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
+execute if score dummy deEndSequence matches 500 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+execute if score dummy deEndSequence matches 500 run tellraw @a {"text":"Kills Per Player:","bold":true,"color":"red"}
+execute if score dummy deEndSequence matches 500 run execute as @a[team=!spec] at @s run tellraw @a ["",{"selector":"@s","bold":true,"color":"gold"},{"text":" - ","color":"gold"},{"score":{"name":"@s","objective":"deTotalKills"},"color":"gold"}]
+execute if score dummy deEndSequence matches 500 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+
+execute if score dummy deEndSequence matches 400 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
+execute if score dummy deEndSequence matches 400 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+execute if score dummy deEndSequence matches 400 run tellraw @a {"text":"Zones Survived (gates opened + extractions):","bold":true,"color":"dark_aqua"}
+execute if score dummy deEndSequence matches 400 run execute as @a[team=!spec] at @s run tellraw @a ["",{"selector":"@s","bold":true,"color":"aqua"},{"text":" - ","color":"aqua"},{"score":{"name":"@s","objective":"deZonesSurvived"},"color":"aqua"}]
+execute if score dummy deEndSequence matches 400 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+
+execute if score dummy deEndSequence matches 300 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
+execute if score dummy deEndSequence matches 300 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+execute if score dummy deEndSequence matches 300 run tellraw @a {"text":"Arrows Fired:","bold":true,"color":"dark_green"}
+execute if score dummy deEndSequence matches 300 run execute as @a[team=!spec] at @s run tellraw @a ["",{"selector":"@s","bold":true,"color":"green"},{"text":" - ","color":"green"},{"score":{"name":"@s","objective":"deArrowsFired"},"color":"green"}]
+execute if score dummy deEndSequence matches 300 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+
+execute if score dummy deEndSequence matches 200 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
+execute if score dummy deEndSequence matches 200 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+execute if score dummy deEndSequence matches 200 run tellraw @a {"text":"Scores this game (unmultiplied):","bold":true,"color":"green"}
+execute if score dummy deEndSequence matches 200 run execute as @a[team=!spec] at @s run tellraw @a ["",{"selector":"@s","bold":true,"color":"aqua"},{"text":" - ","color":"aqua"},{"score":{"name":"@s","objective":"thisGameScore"},"color":"aqua"}]
+execute if score dummy deEndSequence matches 200 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
+
+execute if score dummy deEndSequence matches 100 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
+execute if score dummy deEndSequence matches 100 run tellraw @a {"text":"Returning to lobby in 5 seconds...","color":"red"}
+
+execute if score dummy deEndSequence matches 1 run function crc:tolobby
+
+
 
