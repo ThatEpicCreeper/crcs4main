@@ -61,6 +61,7 @@ execute if score dummy pgPregameTimer matches 1 run tp @a @e[type=armor_stand,li
 execute if score dummy pgPregameTimer matches 1 run scoreboard players set dummy lrLavaTimer 7320
 execute if score dummy pgPregameTimer matches 0 run tellraw @a {"text":"The game has started!","color":"green"}
 execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1
+execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run function party_arena_ost:play
 execute if score dummy pgPregameTimer matches 0 run scoreboard players set dummy pgLavaRunInGame 1
 
 #lava rise
@@ -218,6 +219,7 @@ execute if score dummy pgLavaRunInGame matches 1.. run execute if score dummy lr
 execute if score dummy pgLavaRunInGame matches 1.. run execute if score dummy lrAlivePlayers matches ..0 run scoreboard players set dummy pgLavaRunInGame 0
 
 execute if score dummy lrEndSequence matches 400 run scoreboard players set dummy lrLavaTimer -10
+execute if score dummy lrEndSequence matches 400 run execute as @a at @s run function party_arena_ost:stop
 execute if score dummy lrEndSequence matches 400 run title @a title {"text":"Game Over!","bold":true,"color":"red"}
 execute if score dummy lrEndSequence matches 400 run title @a times 0 100 10
 execute if score dummy lrEndSequence matches 400 run execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.5 1

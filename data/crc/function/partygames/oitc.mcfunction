@@ -102,6 +102,7 @@ execute if score dummy pgPregameTimer matches 1 run execute as @e[type=marker,ta
 execute if score dummy pgPregameTimer matches 0 run tellraw @a {"text":"The game has started!","color":"green"}
 execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1
 execute if score dummy pgPregameTimer matches 0 run scoreboard players set dummy pgOITCInGame 1
+execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run function party_arena_ost:play
 execute if score dummy pgPregameTimer matches 0 run scoreboard players set dummy oitcTimeLeft 6000
 
 #timer
@@ -126,6 +127,7 @@ execute if score dummy oitcTimeLeft matches 0 run scoreboard players set dummy p
 
 execute if score dummy oitcEndSequence matches 300 run title @a title {"text":"Game Over!","bold":true,"color":"green"}
 execute if score dummy oitcEndSequence matches 300 run title @a times 0 100 10
+execute if score dummy oitcEndSequence matches 300 run execute as @a at @s run function party_arena_ost:stop
 execute if score dummy oitcEndSequence matches 300 run execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.5 1
 execute if score dummy oitcEndSequence matches 300 run clear @a
 execute if score dummy oitcEndSequence matches 300 run effect give @a resistance 45 4 true

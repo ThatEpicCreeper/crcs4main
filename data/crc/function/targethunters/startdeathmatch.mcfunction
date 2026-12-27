@@ -24,3 +24,9 @@ tellraw @a ["",{"text":"Hint: ","color":"aqua"},{"text":"Killing a player will r
 bossbar set targethunters:timeleft visible false
 
 function crc:resetcolor
+
+execute as @a at @s run function th_ost_2:stop
+execute as @a at @s run function th_dm_ost:play
+
+give @a[team=!spec] iron_sword[custom_name=[{"text":"Hunter\'s Knife","italic":false,"color":"red"}],enchantment_glint_override=true,enchantments={unbreaking:1},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
+

@@ -5,7 +5,7 @@ tp @a @e[type=armor_stand,limit=1,sort=random,tag=bsBusSpawn]
 execute as @a at @e[type=armor_stand,limit=1,sort=random,tag=bsBusSpawn] run spawnpoint @s ~ ~ ~
 
 gamerule fall_damage true
-gamerule keep_inventory false
+gamerule keep_inventory true
 gamemode adventure @a[team=!spec]
 gamemode spectator @a[team=spec]
 

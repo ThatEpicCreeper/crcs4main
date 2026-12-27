@@ -69,3 +69,6 @@ execute as @a at @s run function bs_dm_ost:stop
 execute as @a at @s run function chaotic_spleef_ost:stop
 execute as @a at @s run function cryptcavesost:stop
 execute as @a at @s run function de2_ost:stop
+execute as @a at @s run function th_dm_ost:stop
+execute as @a at @s run function th_ost_2:stop
+execute as @a at @s run function party_arena_ost:stop

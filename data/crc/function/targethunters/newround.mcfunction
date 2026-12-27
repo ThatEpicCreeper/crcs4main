@@ -33,6 +33,8 @@ title @a times 0 100 10
 title @a title {"text":"20s Preparation Time...","bold":true,"color":"dark_red"}
 title @a subtitle {"text":"Spread out on the map!","bold":true,"color":"red"}
 
+execute as @a at @s run function th_ost_2:play
+
 # decide order
 scoreboard players set @a thTurnOrder -1
 scoreboard players set @r[team=!spec,gamemode=!spectator,scores={thTurnOrder=..0}] thTurnOrder 1

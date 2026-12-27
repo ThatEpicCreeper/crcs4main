@@ -55,6 +55,7 @@ execute if score dummy pgPregameTimer matches 0 run tellraw @a {"text":"The game
 execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1
 execute if score dummy pgPregameTimer matches 0 run scoreboard players set dummy pgTNTRunInGame 1
 execute if score dummy pgPregameTimer matches 0 run give @a[gamemode=!spectator] feather[custom_name=[{"text":"Levitate (3s)","italic":false,"color":"white"}],lore=[[{"text":"Use to gain levitation for 3s!","italic":false,"color":"gray"}],[{"text":"Wait... why are you reading this?","italic":false,"color":"dark_gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0.01},unbreakable={},tooltip_display={hidden_components:[unbreakable]}] 3
+execute if score dummy pgPregameTimer matches 0 run execute as @a at @s run function party_arena_ost:play
 execute if score dummy pgPregameTimer matches 0 run spawnpoint @a 250 78 180
 
 #disappear floor
@@ -109,6 +110,7 @@ execute if score dummy trEndSequence matches 300 run title @a title {"text":"Gam
 execute if score dummy trEndSequence matches 300 run title @a times 0 100 10
 execute if score dummy trEndSequence matches 300 run execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.5 1
 execute if score dummy trEndSequence matches 300 run clear @a
+execute if score dummy trEndSequence matches 300 run execute as @a at @s run function party_arena_ost:stop
 execute if score dummy trEndSequence matches 300 run effect give @a resistance 45 4 true
 execute if score dummy trEndSequence matches 300 run effect give @a regeneration 45 4 true
 

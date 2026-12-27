@@ -40,7 +40,7 @@ execute if score dummy deInRound matches 1.. run effect give @a[tag=deHunter] mi
 execute if score dummy deInRound matches 1.. run effect give @a[tag=deRunner] minecraft:resistance 10 3 true
 execute if score dummy deInRound matches 1.. run effect give @a[tag=deRunner] minecraft:weakness 10 4 true
 
-execute if score dummy deInRound matches 1.. run execute as @a[tag=deRunner] at @s run attribute @s minecraft:knockback_resistance modifier add de_runner 0.5 add_value
+execute if score dummy deInRound matches 1.. run execute as @a[tag=deRunner] at @s run attribute @s minecraft:knockback_resistance modifier add de_runner 0.8 add_value
 execute if score dummy deInRound matches 1.. run execute as @a[tag=deRunner] at @s run attribute @s minecraft:armor modifier add de_runner 20 add_value
 execute if score dummy deInRound matches 1.. run execute as @a[tag=deRunner] at @s run attribute @s minecraft:armor_toughness modifier add de_runner 20 add_value
 

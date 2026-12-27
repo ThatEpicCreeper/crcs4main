@@ -24,6 +24,7 @@ scoreboard objectives add useLightningRod minecraft.used:minecraft.blaze_rod
 scoreboard objectives add inShrink dummy
 scoreboard objectives add useBlinding minecraft.used:minecraft.ink_sac
 scoreboard objectives add useReset minecraft.used:minecraft.barrier
+scoreboard objectives add useWarp minecraft.used:minecraft.slime_ball
 
 #remove score
 execute as @a at @s run execute unless score @s normalItemRoll matches ..-1 run scoreboard players remove @s normalItemRoll 1 
@@ -38,6 +39,12 @@ execute as @a at @s run execute unless score @s inAmplify matches ..-1 run score
 
 execute as @a at @s run execute unless score @s inBlueMissile matches ..-1 run scoreboard players remove @s inBlueMissile 1 
 execute as @a at @s run execute unless score @s inShrink matches ..-1 run scoreboard players remove @s inShrink 1 
+
+# warp
+execute as @a at @s run execute if score @s useWarp matches 1.. run execute if score @s checkpoint < dummy maxCheckpoints run scoreboard players add @s checkpoint 1
+execute as @a at @s run execute if score @s useWarp matches 1.. run execute if score @s checkpoint < dummy maxCheckpoints run scoreboard players set @s useReset 1
+execute as @a at @s run execute if score @s useWarp matches 1.. run execute if score @s checkpoint >= dummy maxCheckpoints run tp @s @e[type=marker,tag=hrFinishLine,limit=1,sort=nearest]
+scoreboard players set @a useWarp 0
 
 #reset to checkpoint
 execute as @a at @s run execute if score @s useReset matches 1.. run execute if score @s checkpoint matches 0 run tp @s @e[type=marker,tag=hrFinishLine,limit=1,sort=nearest]
@@ -156,14 +163,42 @@ execute as @a at @s run execute if score @s inAmplify matches 1 run tellraw @s {
 scoreboard players set @a useAmplify 0
 
 #blue missile
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run particle minecraft:explosion_emitter
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run playsound minecraft:entity.generic.explode master @s ~ ~ ~ 0.7 0.8
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run tellraw @s {"text":"You were hit by a Blue Missile! (3+2s)","color":"red"}
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run tellraw @a ["",{"selector":"@s","color":"dark_red"},{"text":" sent a ","color":"dark_red"},{"text":"Blue Missile","bold":true,"color":"blue"},{"text":" to ","color":"dark_red"},{"selector":"@a[scores={hrCurrentPos=1}]","color":"dark_red"},{"text":"!","color":"dark_red"}]
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run kill @e[type=oak_chest_boat,distance=..0.44]
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run effect give @s blindness 4 0 true
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run effect give @s slowness 5 1 true
-execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run scoreboard players set @s inBlueMissile 61
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run particle minecraft:explosion_emitter
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run playsound minecraft:entity.generic.explode master @s ~ ~ ~ 0.7 0.8
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run tellraw @s {"text":"You were hit by a Blue Missile! (3+2s)","color":"red"}
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run tellraw @a ["",{"selector":"@s","color":"dark_red"},{"text":" sent a ","color":"dark_red"},{"text":"Blue Missile","bold":true,"color":"blue"},{"text":" to ","color":"dark_red"},{"selector":"@a[scores={hrCurrentPos=1}]","color":"dark_red"},{"text":"!","color":"dark_red"}]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run kill @e[type=oak_chest_boat,distance=..0.44]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run effect give @s blindness 4 0 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run effect give @s slowness 5 1 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute unless score dummy finishedPlayers matches 1.. run execute as @a[scores={hrCurrentPos=1}] at @s run scoreboard players set @s inBlueMissile 61
+
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run particle minecraft:explosion_emitter
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run playsound minecraft:entity.generic.explode master @s ~ ~ ~ 0.7 0.8
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run tellraw @s {"text":"You were hit by a Blue Missile! (3+2s)","color":"red"}
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run tellraw @a ["",{"selector":"@s","color":"dark_red"},{"text":" sent a ","color":"dark_red"},{"text":"Blue Missile","bold":true,"color":"blue"},{"text":" to ","color":"dark_red"},{"selector":"@a[scores={hrCurrentPos=2}]","color":"dark_red"},{"text":"!","color":"dark_red"}]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run kill @e[type=oak_chest_boat,distance=..0.44]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run effect give @s blindness 4 0 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run effect give @s slowness 5 1 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 1 run execute as @a[scores={hrCurrentPos=2}] at @s run scoreboard players set @s inBlueMissile 61
+
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run particle minecraft:explosion_emitter
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run playsound minecraft:entity.generic.explode master @s ~ ~ ~ 0.7 0.8
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run tellraw @s {"text":"You were hit by a Blue Missile! (3+2s)","color":"red"}
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run tellraw @a ["",{"selector":"@s","color":"dark_red"},{"text":" sent a ","color":"dark_red"},{"text":"Blue Missile","bold":true,"color":"blue"},{"text":" to ","color":"dark_red"},{"selector":"@a[scores={hrCurrentPos=3}]","color":"dark_red"},{"text":"!","color":"dark_red"}]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run kill @e[type=oak_chest_boat,distance=..0.44]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run effect give @s blindness 4 0 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run effect give @s slowness 5 1 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 2 run execute as @a[scores={hrCurrentPos=3}] at @s run scoreboard players set @s inBlueMissile 61
+
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run particle minecraft:explosion_emitter
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run playsound minecraft:entity.generic.explode master @s ~ ~ ~ 0.7 0.8
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run tellraw @s {"text":"You were hit by a Blue Missile! (3+2s)","color":"red"}
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run tellraw @a ["",{"selector":"@s","color":"dark_red"},{"text":" sent a ","color":"dark_red"},{"text":"Blue Missile","bold":true,"color":"blue"},{"text":" to ","color":"dark_red"},{"selector":"@a[scores={hrCurrentPos=4}]","color":"dark_red"},{"text":"!","color":"dark_red"}]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run kill @e[type=oak_chest_boat,distance=..0.44]
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run effect give @s blindness 4 0 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run effect give @s slowness 5 1 true
+execute as @a at @s run execute if score @s useBlueMissile matches 1.. run execute if score dummy finishedPlayers matches 3 run execute as @a[scores={hrCurrentPos=4}] at @s run scoreboard players set @s inBlueMissile 61
+
 execute as @a at @s run execute if score @s inBlueMissile matches 1.. run attribute @s minecraft:movement_speed modifier add hrbluemissdebuff -0.8 add_multiplied_base
 execute as @a at @s run execute unless score @s inBlueMissile matches 1.. run attribute @s minecraft:movement_speed modifier remove hrbluemissdebuff
 execute as @a at @s run execute if score @s inBlueMissile matches 1.. run attribute @s minecraft:jump_strength modifier add hrbluemissdebuffjump -1 add_multiplied_base
@@ -213,7 +248,7 @@ execute as @a[scores={specialItemRoll=14}] at @s run playsound minecraft:block.n
 execute as @a[scores={specialItemRoll=11}] at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1 2
 execute as @a[scores={specialItemRoll=8}] at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1 1.5
 execute as @a[scores={specialItemRoll=5}] at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1 1
-execute as @a[scores={specialItemRoll=5}] at @s run execute store result score @s itemRolled run random value 1..24
+execute as @a[scores={specialItemRoll=5}] at @s run execute store result score @s itemRolled run random value 1..26
 execute as @a[scores={specialItemRoll=4}] at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.7 1.2
 
 #rolled item
@@ -229,9 +264,10 @@ execute as @a[scores={itemRolled=11}] at @s run give @s wind_charge[custom_name=
 execute as @a[scores={itemRolled=12}] at @s run give @s wind_charge[custom_name=[{"text":"Wind Charge (Throw)","italic":false,"color":"white"}],lore=[[{"text":"Right-Click to throw the wind charge!","italic":false,"color":"gray"}]]] 3
 execute as @a[scores={itemRolled=13..14}] at @s run give @s magenta_glazed_terracotta[custom_name=[{"text":"Amplify (5s)","italic":false,"color":"light_purple"}],lore=[[{"text":"Right-Click to buff speed pads!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none,sound:"entity.generic.eat"},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
 execute as @a[scores={itemRolled=15..16}] at @s run give @s ender_pearl[custom_name=[{"text":"Ender Pearl (Throw)","italic":false,"color":"dark_aqua"}],lore=[[{"text":"Right-Click to throw the teleporting pearl!","italic":false,"color":"gray"}]]]
-#execute as @a[scores={itemRolled=17..19}] at @s run give @s blue_candle[custom_name=[{"text":"Send Blue Missile (3+2s)","italic":false,"color":"blue"}],lore=[[{"text":"Right-Click to launch missiles!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none,sound:"entity.generic.explode"},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
-execute as @a[scores={itemRolled=17..21}] at @s run give @s blaze_rod[custom_name=[{"text":"Shrinking Lightning (5s)","italic":false,"color":"gold"}],lore=[[{"text":"Right-Click to shrink everyone else!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
-execute as @a[scores={itemRolled=22..24}] at @s run give @s ink_sac[custom_name=[{"text":"Blinding Spell (5s)","italic":false,"color":"dark_gray"}],lore=[[{"text":"Right-Click to blind everyone else!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none,sound:"minecraft:entity.cat.hiss"},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
+execute as @a[scores={itemRolled=17..18}] at @s run give @s blue_candle[custom_name=[{"text":"Send Blue Missile (3+2s)","italic":false,"color":"blue"}],lore=[[{"text":"Right-Click to launch missiles!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none,sound:"entity.generic.explode"},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
+execute as @a[scores={itemRolled=19..22}] at @s run give @s blaze_rod[custom_name=[{"text":"Shrinking Lightning (5s)","italic":false,"color":"gold"}],lore=[[{"text":"Right-Click to shrink everyone else!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
+execute as @a[scores={itemRolled=23..24}] at @s run give @s ink_sac[custom_name=[{"text":"Blinding Spell (5s)","italic":false,"color":"dark_gray"}],lore=[[{"text":"Right-Click to blind everyone else!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0,animation:none,sound:"minecraft:entity.cat.hiss"},unbreakable={},tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable]}]
+execute as @a[scores={itemRolled=25..26}] at @s run give @s slime_ball[custom_name=[{"text":"Warp to Next Checkpoint","italic":false,"color":"dark_green"}],lore=[[{"text":"Activate to go to the next checkpoint!","italic":false,"color":"gray"}]],food={can_always_eat:1b,nutrition:1,saturation:1},consumable={consume_seconds:0.1}]
 
 scoreboard players set @a itemRolled 0
 tag @a remove unslowable

@@ -99,6 +99,8 @@ execute if score dummy hrInGame matches 1.. run execute as @a[team=!spec,x=-334,
 execute if score dummy hrInGame matches 1.. run execute as @a[team=!spec,scores={hrBoatCD=1}] at @s run title @s subtitle ""
 execute if score dummy hrInGame matches 1.. run kill @e[type=item,nbt={Item:{id:"minecraft:oak_chest_boat"}}]
 
+execute if score dummy hrInGame matches 1.. run execute as @a at @s run execute unless entity @s[team=!spec,x=-334,y=120,z=661,dx=150,dy=45,dz=100] run clear @s oak_chest_boat
+
 execute if score dummy hrInGame matches 1.. run scoreboard players set @a hrInBoat 0
 execute if score dummy hrInGame matches 1.. run execute as @a at @s on vehicle if entity @s[type=minecraft:oak_chest_boat] at @s run scoreboard players set @p hrInBoat 1
 execute if score dummy hrInGame matches 1.. run execute as @e[type=minecraft:oak_chest_boat] at @s unless entity @p[distance=..5,team=!spec] unless data entity @s Passengers[0] run kill @s

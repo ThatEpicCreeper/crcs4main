@@ -106,6 +106,10 @@ execute if score dummy hrInGame matches 1.. run effect give @a minecraft:water_b
 #start timer
 execute unless score dummy hrStartTimer matches ..-101 run scoreboard players remove dummy hrStartTimer 1
 
+# biome tour
+execute if score dummy hrStartTimer matches 900.. run fill -369 115 472 -369 114 480 minecraft:red_stained_glass
+execute if score dummy hrStartTimer matches 900.. run fill -372 115 479 -372 114 472 minecraft:red_stained_glass
+
 execute if score dummy hrStartTimer matches 900 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.5
 execute if score dummy hrStartTimer matches 900 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
 execute if score dummy hrStartTimer matches 900 run tellraw @a ["",{"text":"Welcome to Hybrid Racers!","bold":true,"color":"aqua"},{"text":"\n\n"},{"text":"In this game, the simple objective is to finish\nthe race course as quickly as possible!","color":"green"}]
@@ -156,6 +160,9 @@ execute if score dummy hrStartTimer matches 0 run scoreboard players set dummy h
 
 #abyssal descent
 execute if score dummy hrStartTimer matches 0 run fill -302 119 164 -309 118 167 air replace minecraft:red_stained_glass
+
+#biome tour
+execute if score dummy hrStartTimer matches 0 run fill -369 115 480 -372 114 472 air replace minecraft:red_stained_glass
 
 #finish race
 execute if score dummy hrInGame matches 1 run execute as @a[team=!spec,tag=!hrFinished] at @s run execute if score @s lap > dummy maxLaps run scoreboard players add dummy finishedPlayers 1
@@ -218,12 +225,12 @@ execute if score dummy hrEndSequencing matches 500 run team modify player4 suffi
 execute if score dummy hrEndSequencing matches 400 run execute as @a at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1 1
 execute if score dummy hrEndSequencing matches 400 run tellraw @a {"text":"====================","bold":true,"color":"dark_gray"}
 execute if score dummy hrEndSequencing matches 400 run tellraw @a {"text":"Final Standings:","bold":true,"color":"gold"}
-execute if score dummy hrEndSequencing matches 400 run tellraw @a ["",{"text":"1st - ","bold":true,"color":"yellow"},{"selector":"@a[scores={finalPos=1}]","bold":true,"color":"yellow"}]
-execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 2.. run tellraw @a ["",{"text":"2nd - ","bold":true,"color":"#D7D6D7"},{"selector":"@a[scores={finalPos=2}]","bold":true,"color":"#D7D6D7"}]
-execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 3.. run tellraw @a ["",{"text":"3rd - ","bold":true,"color":"#B76E79"},{"selector":"@a[scores={finalPos=3}]","bold":true,"color":"#B76E79"}]
-execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 4.. run tellraw @a ["",{"text":"4th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=4}]","bold":true,"color":"gray"}]
-execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 5.. run tellraw @a ["",{"text":"5th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=5}]","bold":true,"color":"gray"}]
-execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 6.. run tellraw @a ["",{"text":"6th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=6}]","bold":true,"color":"gray"}]
+execute if score dummy hrEndSequencing matches 400 run tellraw @a ["",{"text":"1st - ","bold":true,"color":"yellow"},{"selector":"@a[scores={finalPos=1},team=!spec]","bold":true,"color":"yellow"}]
+execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 2.. run tellraw @a ["",{"text":"2nd - ","bold":true,"color":"#D7D6D7"},{"selector":"@a[scores={finalPos=2},team=!spec]","bold":true,"color":"#D7D6D7"}]
+execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 3.. run tellraw @a ["",{"text":"3rd - ","bold":true,"color":"#B76E79"},{"selector":"@a[scores={finalPos=3},team=!spec]","bold":true,"color":"#B76E79"}]
+execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 4.. run tellraw @a ["",{"text":"4th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=4},team=!spec]","bold":true,"color":"gray"}]
+execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 5.. run tellraw @a ["",{"text":"5th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=5},team=!spec]","bold":true,"color":"gray"}]
+execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 6.. run tellraw @a ["",{"text":"6th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=6},team=!spec]","bold":true,"color":"gray"}]
 execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 7.. run tellraw @a ["",{"text":"7th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=7}]","bold":true,"color":"gray"}]
 execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 8.. run tellraw @a ["",{"text":"8th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=8}]","bold":true,"color":"gray"}]
 execute if score dummy hrEndSequencing matches 400 run execute if score dummy finishedPlayers matches 9.. run tellraw @a ["",{"text":"9th - ","bold":true,"color":"gray"},{"selector":"@a[scores={finalPos=9}]","bold":true,"color":"gray"}]
